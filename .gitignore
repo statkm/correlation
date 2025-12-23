@@ -1,0 +1,54 @@
+# R関連
+.Rhistory
+.RData
+.Rproj.user
+.Rapp.history
+*.Rproj
+
+# Session Data files
+.RData
+.RDataTmp
+
+# User-specific files
+.Ruserdata
+
+# 出力ディレクトリ
+output/
+results/
+plots/
+
+# RStudioのプロジェクトファイル
+*.Rproj
+.Rproj.user/
+
+# 一時ファイル
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Rの一時ファイル
+*.Rout
+*.Rcheck/
+*.tar.gz
+
+# knitr and R markdown default cache directories
+*_cache/
+/cache/
+
+# TeX関連（Rmarkdownから生成される場合）
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# データファイル（必要に応じてコメントアウト）
+# *.csv
+# *.xlsx
+# *.xls
+
+# プロット画像（必要に応じてコメントアウト）
+# *.png
+# *.jpg
+# *.pdf
