@@ -135,10 +135,36 @@ source("correlation_analysis.R")
 result <- run_correlation_analysis("sample_data.csv")
 ```
 
-### Rコマンドラインでの実行
+### ターミナルでの実行（推奨）
 
+最も簡単な方法：
 ```bash
-Rscript -e "source('correlation_analysis.R'); run_correlation_analysis('sample_data.csv')"
+Rscript run_analysis.R
+```
+
+または、Rを対話的に起動してから実行：
+```bash
+R
+```
+
+Rコンソールで：
+```r
+source("correlation_analysis.R")
+result <- run_correlation_analysis("sample_data.csv")
+```
+
+### Jupyter Notebookでの実行
+
+1. Jupyter NotebookまたはJupyterLabを起動
+2. `correlation_analysis_vignette.ipynb`を開く
+3. IRカーネル（Rカーネル）を選択
+4. セルを順番に実行
+
+IRカーネルのインストール方法：
+```r
+# Rコンソールで実行
+install.packages('IRkernel')
+IRkernel::installspec()
 ```
 
 ## 解釈のヒント

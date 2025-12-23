@@ -68,13 +68,37 @@ calculate_correlation <- function(data, method = "pearson") {
   cor_matrix <- cor(data, method = method, use = "complete.obs")
   
   # 統計的有意性の検定（p値の計算）
-  cor_test <- rcorr(as.matrix(data), type = method)
-  
-  result <- list(
-    correlation = cor_matrix,
-    p_values = cor_test$P,
-    n = cor_test$n
-  )
+  # rcorrはpearsonとspearmanのみサポート
+  if(method == "kendall") {
+    # Kendallの場合は個別に検定を実施
+    n_vars <- ncol(data)
+    p_matrix <- matrix(1, n_vars, n_vars)
+    rownames(p_matrix) <- colnames(data)
+    colnames(p_matrix) <- colnames(data)
+    
+    for(i in 1:(n_vars-1)) {
+      for(j in (i+1):n_vars) {
+        test_result <- cor.test(data[,i], data[,j], method = "kendall")
+        p_matrix[i,j] <- test_result$p.value
+        p_matrix[j,i] <- test_result$p.value
+      }
+    }
+    
+    result <- list(
+      correlation = cor_matrix,
+      p_values = p_matrix,
+      n = nrow(data)
+    )
+  } else {
+    # PearsonとSpearmanの場合はrcorrを使用
+    cor_test <- rcorr(as.matrix(data), type = method)
+    
+    result <- list(
+      correlation = cor_matrix,
+      p_values = cor_test$P,
+      n = cor_test$n
+    )
+  }
   
   return(result)
 }

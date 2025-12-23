@@ -1,0 +1,103 @@
+==============================================
+相関分析レポート
+作成日時: 2025年12月24日 00:40:35 
+==============================================
+
+データ概要:
+  サンプル数: 30 
+  変数数: 10 
+  変数名: age, income, education_years, job_satisfaction, work_hours, stress_level, health_score, sleep_hours, exercise_hours, happiness_score 
+
+記述統計量:
+      age            income      education_years job_satisfaction
+ Min.   :25.00   Min.   :35000   Min.   :15.00   Min.   :5.000   
+ 1st Qu.:29.00   1st Qu.:42250   1st Qu.:16.25   1st Qu.:7.000   
+ Median :33.50   Median :53000   Median :18.00   Median :7.000   
+ Mean   :34.03   Mean   :53233   Mean   :18.13   Mean   :7.333   
+ 3rd Qu.:38.75   3rd Qu.:62750   3rd Qu.:19.75   3rd Qu.:8.000   
+ Max.   :45.00   Max.   :75000   Max.   :22.00   Max.   :9.000   
+   work_hours     stress_level    health_score    sleep_hours   
+ Min.   :35.00   Min.   :2.000   Min.   :64.00   Min.   :5.500  
+ 1st Qu.:40.00   1st Qu.:4.000   1st Qu.:72.50   1st Qu.:6.625  
+ Median :43.00   Median :5.000   Median :78.00   Median :7.000  
+ Mean   :43.10   Mean   :4.667   Mean   :77.77   Mean   :7.050  
+ 3rd Qu.:46.75   3rd Qu.:5.750   3rd Qu.:82.75   3rd Qu.:7.500  
+ Max.   :52.00   Max.   :8.000   Max.   :89.00   Max.   :8.000  
+ exercise_hours  happiness_score
+ Min.   :1.000   Min.   :4.700  
+ 1st Qu.:2.625   1st Qu.:6.275  
+ Median :3.500   Median :6.900  
+ Mean   :3.283   Mean   :6.930  
+ 3rd Qu.:4.000   3rd Qu.:7.575  
+ Max.   :5.000   Max.   :8.500  
+
+相関行列:
+                    age income education_years job_satisfaction work_hours
+age               1.000  0.995           0.929            0.793     -0.592
+income            0.995  1.000           0.937            0.795     -0.605
+education_years   0.929  0.937           1.000            0.860     -0.680
+job_satisfaction  0.793  0.795           0.860            1.000     -0.877
+work_hours       -0.592 -0.605          -0.680           -0.877      1.000
+stress_level     -0.732 -0.739          -0.806           -0.972      0.920
+health_score      0.757  0.763           0.829            0.967     -0.916
+sleep_hours       0.668  0.678           0.759            0.933     -0.896
+exercise_hours    0.619  0.632           0.726            0.930     -0.871
+happiness_score   0.781  0.791           0.841            0.965     -0.893
+                 stress_level health_score sleep_hours exercise_hours
+age                    -0.732        0.757       0.668          0.619
+income                 -0.739        0.763       0.678          0.632
+education_years        -0.806        0.829       0.759          0.726
+job_satisfaction       -0.972        0.967       0.933          0.930
+work_hours              0.920       -0.916      -0.896         -0.871
+stress_level            1.000       -0.980      -0.960         -0.957
+health_score           -0.980        1.000       0.928          0.959
+sleep_hours            -0.960        0.928       1.000          0.922
+exercise_hours         -0.957        0.959       0.922          1.000
+happiness_score        -0.981        0.983       0.938          0.955
+                 happiness_score
+age                        0.781
+income                     0.791
+education_years            0.841
+job_satisfaction           0.965
+work_hours                -0.893
+stress_level              -0.981
+health_score               0.983
+sleep_hours                0.938
+exercise_hours             0.955
+happiness_score            1.000
+
+p値:
+                   age income education_years job_satisfaction work_hours
+age                 NA  0e+00               0                0      6e-04
+income           0e+00     NA               0                0      4e-04
+education_years  0e+00  0e+00              NA                0      0e+00
+job_satisfaction 0e+00  0e+00               0               NA      0e+00
+work_hours       6e-04  4e-04               0                0         NA
+stress_level     0e+00  0e+00               0                0      0e+00
+health_score     0e+00  0e+00               0                0      0e+00
+sleep_hours      1e-04  0e+00               0                0      0e+00
+exercise_hours   3e-04  2e-04               0                0      0e+00
+happiness_score  0e+00  0e+00               0                0      0e+00
+                 stress_level health_score sleep_hours exercise_hours
+age                         0            0       1e-04          3e-04
+income                      0            0       0e+00          2e-04
+education_years             0            0       0e+00          0e+00
+job_satisfaction            0            0       0e+00          0e+00
+work_hours                  0            0       0e+00          0e+00
+stress_level               NA            0       0e+00          0e+00
+health_score                0           NA       0e+00          0e+00
+sleep_hours                 0            0          NA          0e+00
+exercise_hours              0            0       0e+00             NA
+happiness_score             0            0       0e+00          0e+00
+                 happiness_score
+age                            0
+income                         0
+education_years                0
+job_satisfaction               0
+work_hours                     0
+stress_level                   0
+health_score                   0
+sleep_hours                    0
+exercise_hours                 0
+happiness_score               NA
+
